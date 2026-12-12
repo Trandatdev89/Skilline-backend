@@ -15,7 +15,7 @@ public class JwtAccessDeniedEntryPoint implements AccessDeniedHandler {
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, org.springframework.security.access.AccessDeniedException accessDeniedException) throws IOException {
         ErrorCode errorCode=ErrorCode.FOBIDEN;
-        response.setStatus(errorCode.getCode());
+        response.setStatus(errorCode.getStatusCode().value());
         response.setContentType("application/json");
         response.setCharacterEncoding("utf-8");
         ApiResponse<?> apiResponse=ApiResponse.builder()
