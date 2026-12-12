@@ -10,6 +10,7 @@ import com.project01.skillineserver.service.AuthService;
 import com.project01.skillineserver.utils.SecurityUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
@@ -58,6 +59,9 @@ public class WebSecurityConfig {
 
     @Autowired
     private CookieBearerTokenResolver cookieBearerTokenResolver;
+
+    @Value("${domain.client}")
+    private String clientDomain;
 
     @Bean
     public UserDetailsService userDetailsService() {
@@ -120,6 +124,7 @@ public class WebSecurityConfig {
         CorsConfiguration corsConfiguration = new CorsConfiguration();
         corsConfiguration.addAllowedOrigin("http://localhost:5173");
         corsConfiguration.addAllowedOrigin("http://localhost:63342");
+        corsConfiguration.addAllowedOrigin(clientDomain);
         corsConfiguration.addAllowedMethod("*");
         corsConfiguration.addAllowedHeader("*");
         corsConfiguration.setAllowCredentials(true);
