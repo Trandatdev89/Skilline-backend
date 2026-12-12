@@ -1,0 +1,6 @@
+target/
+uploads/
+.idea/
+*.iml
+*.pdf
+spring-source.txt
