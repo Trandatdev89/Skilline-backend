@@ -208,12 +208,19 @@ public class MediaServiceImpl implements MediaService {
         Path streamVideoHls = Paths.get(HLS_DIR, videoId);
         Path outputPath = Files.createDirectories(streamVideoHls);
 
-        String ffmpegCmd = String.format(
-                "ffmpeg -i \"%s\" -c:v libx264 -c:a aac -strict -2 -f hls -hls_time 10 -hls_list_size 0 -hls_segment_filename \"%s/segment_%%3d.ts\"  \"%s/master.m3u8\" ",
-                pathLectureInDB, outputPath, outputPath
+        // Truyền từng tham số riêng, không qua cmd.exe/sh: chạy được cả Windows lẫn Linux (Render)
+        // và tránh chèn lệnh qua tên file.
+        ProcessBuilder processBuilder = new ProcessBuilder(
+                "ffmpeg", "-y",
+                "-i", pathLectureInDB.toString(),
+                "-c:v", "libx264", "-preset", "veryfast",
+                "-c:a", "aac",
+                "-f", "hls",
+                "-hls_time", "10",
+                "-hls_list_size", "0",
+                "-hls_segment_filename", outputPath.resolve("segment_%3d.ts").toString(),
+                outputPath.resolve("master.m3u8").toString()
         );
-
-        ProcessBuilder processBuilder = new ProcessBuilder("cmd.exe", "/c", ffmpegCmd);
 
         processBuilder.inheritIO();
 
